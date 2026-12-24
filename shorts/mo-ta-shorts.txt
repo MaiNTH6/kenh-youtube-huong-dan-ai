@@ -1,0 +1,23 @@
+SHORT 1: short-01-cong-thuc-bao-loi.mp4
+Tiêu đề: Dán công thức mà Excel báo lỗi? Đổi dấu này #shorts
+Mô tả: Nhiều máy cài định dạng Việt Nam dùng dấu chấm phẩy thay cho dấu phẩy. Còn nếu kết quả ra 0, hãy kiểm tra cột ngày.
+#Excel #VanPhong
+Video liên quan: video 1
+
+SHORT 2: short-02-thieu-mot-dau.mp4
+Tiêu đề: Thiếu một dấu bằng, hoa hồng hụt 200 nghìn #shorts
+Mô tả: Luôn thử công thức ở đúng mốc. Doanh thu đúng 10 triệu phải ra 500 nghìn, không phải 300 nghìn.
+#Excel #HamIF
+Video liên quan: video 1
+
+SHORT 3: short-03-ai-tu-bia-han-chot.mp4
+Tiêu đề: AI có thể tự bịa hạn chót trong biên bản họp #shorts
+Mô tả: Thêm một câu vào câu lệnh: "Chỗ nào thiếu hoặc không rõ, ghi [cần xác nhận], không tự suy đoán." Câu trả lời của AI trong video là minh họa.
+#AI #BienBanHop
+Video liên quan: video 2
+
+SHORT 4: short-04-khoan-gui-bien-ban.mp4
+Tiêu đề: 3 thứ phải kiểm tra trước khi gửi biên bản AI viết #shorts
+Mô tả: Tên người, con số và ngày tháng. Sai ở đây thì bạn chịu trách nhiệm, không phải AI.
+#AI #VanPhong
+Video liên quan: video 2
