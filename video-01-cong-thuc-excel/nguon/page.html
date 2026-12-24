@@ -113,7 +113,7 @@ function render(t){
    h+=box(990,350,840,`<div class="b or" style="font-size:48px;margin-bottom:20px">Đừng gửi</div><div style="font-size:42px;line-height:1.7">Bảng lương thật<br>Danh sách khách hàng<br>Số liệu mật của công ty</div>`,p("h2",S.h2.d*.52),"panel");}
   else if(!on("h4")){h+=box(90,340,1740,`<div class=big style="font-size:120px">Bạn đang kẹt<br>công thức nào?</div>`,p("h3",2.4));
    h+=box(90,210,1740,`Câu lệnh mẫu ở phần mô tả`,1,"","font-size:50px");}
-  else{h+=box(90,260,1740,`<div class=big style="font-size:150px">Tan Làm Sớm</div>`,p("h4"));h+=box(96,480,1700,"AI cho dân văn phòng, mỗi video một việc",p("h4",.3),"","font-size:50px");h+=box(96,790,1700,"Giọng đọc tổng hợp: Piper, dữ liệu VAIS-1000 (CC BY 4.0)",p("h4",.3),"","font-size:28px;color:#4A6A60")}
+  else{h+=box(90,260,1740,`<div class=big style="font-size:150px">Tan Làm Sớm</div>`,p("h4"));h+=box(96,480,1700,"AI cho dân văn phòng, mỗi video một việc",p("h4",.3),"","font-size:50px");}
  }
  const cap=t<=seg.e+.5?seg.cap.replace(/(\d+) (triệu|nghìn|tháng)/g,"$1\u00a0$2").replace(/(tháng|mùng) (\d+)/g,"$1\u00a0$2").replace(/triệu rưỡi/g,"triệu\u00a0rưỡi"):"";
  return `<div class="abs brand">Tan Làm Sớm</div><div class="abs chap">${ch}</div>${h}<div class="abs cap"><span>${cap}</span></div>`}
