@@ -1,0 +1,25 @@
+GHI CHÚ HỌP (dữ liệu giả)
+hop 9h thu 2 21/12, co Hanh, Tuan, Vy
+web moi bi tre, Tuan noi con 3 loi, xong truoc t6 tuan nay
+Hanh: tiec tat nien 15/1, can chot cho
+ngan sach 40tr, sep ok
+Vy lien he nha hang
+hop lai t2 tuan sau
+
+CÂU LỆNH MẪU
+Chuyển ghi chú dưới đây thành biên bản họp tiếng Việt, văn phong trang trọng.
+Gồm: (1) Thời gian, người dự; (2) Nội dung chính; (3) Quyết định;
+(4) Bảng công việc: việc cần làm | người phụ trách | hạn chót.
+Chỉ dùng thông tin có trong ghi chú. Chỗ nào thiếu hoặc không rõ,
+ghi "[cần xác nhận]", không tự suy đoán.
+
+Ghi chú:
+[dán vào đây]
+
+BIÊN BẢN MẪU ĐỂ ĐỐI CHIẾU
+Thời gian: 9 giờ, thứ Hai 21/12/2026. Người dự: Hạnh, Tuấn, Vy.
+Nội dung chính: Trang web mới bị trễ, còn 3 lỗi. Tiệc tất niên dự kiến ngày 15/1/2027, cần chốt địa điểm.
+Quyết định: Ngân sách tiệc tất niên 40 triệu đồng, sếp đã đồng ý. Họp lại thứ Hai 28/12/2026.
+Công việc:
+- Sửa 3 lỗi trang web | Tuấn | trước thứ Sáu 25/12/2026
+- Liên hệ nhà hàng | Vy | [cần xác nhận]

@@ -1,0 +1,29 @@
+TIÊU ĐỀ
+Viết biên bản họp bằng AI từ ghi chú lộn xộn
+
+MÔ TẢ
+Biến ghi chú họp viết vội thành biên bản gọn gàng để gửi sếp, bằng một câu lệnh cho AI. Video cũng chỉ cách ngăn AI tự đoán và ba thứ phải kiểm tra trước khi gửi.
+
+CÂU LỆNH MẪU
+Chuyển ghi chú dưới đây thành biên bản họp tiếng Việt, văn phong trang trọng.
+Gồm: (1) Thời gian, người dự; (2) Nội dung chính; (3) Quyết định;
+(4) Bảng công việc: việc cần làm | người phụ trách | hạn chót.
+Chỉ dùng thông tin có trong ghi chú. Chỗ nào thiếu hoặc không rõ,
+ghi "[cần xác nhận]", không tự suy đoán.
+
+Ghi chú:
+[dán vào đây]
+
+NỘI DUNG
+0:00 Từ ghi chú rối đến biên bản
+0:22 Vì sao hỏi quá ngắn dễ sai
+0:41 Ba điều cần nói rõ với AI
+1:11 Đọc kết quả
+1:40 Kiểm tra trước khi gửi
+2:05 Mẹo ghi chú khi họp
+2:16 Bảo mật thông tin
+2:29 Tóm tắt
+
+Lưu ý: hãy che thông tin mật và xem quy định của công ty trước khi dán. Dữ liệu trong video là dữ liệu giả, câu trả lời của AI là minh họa.
+
+#AI #BienBanHop #VanPhong

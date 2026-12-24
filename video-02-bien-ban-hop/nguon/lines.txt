@@ -1,0 +1,39 @@
+a1|Đây là ghi chú họp của tôi. Viết vội, thiếu dấu, rất khó đọc.|
+a2|Còn đây là biên bản gửi sếp. Gọn, rõ, ai làm gì đều có.|
+a3|Tôi sẽ chỉ bạn đi từ cái này sang cái kia, bằng một câu lệnh cho AI.|
+a4|Câu lệnh mẫu có ở phần mô tả, bạn chỉ cần chép về dùng.|
+b1|Nhiều người chỉ gõ: viết biên bản họp, rồi dán ghi chú vào.|
+b2|AI vẫn viết được. Nhưng chỗ nào thiếu, nó có thể tự đoán.|
+b3|Ví dụ, ghi chú không nói hạn liên hệ nhà hàng. AI có thể tự điền là thứ Sáu.|
+b4|Nghe rất hợp lý. Và vì vậy, rất khó phát hiện.|
+c1|Cách sửa là nói rõ ba điều.|
+c2|Một: định dạng. Biên bản gồm những phần nào.|
+c3|Ta cần bốn phần: thời gian và người dự, nội dung chính, quyết định, và bảng công việc.|
+c4|Bảng công việc có ba cột: việc cần làm, người phụ trách, và hạn chót.|
+c5|Hai: dữ liệu. Chỉ dùng những gì có trong ghi chú.|
+c6|Ba: điều AI không được làm. Không được tự suy đoán.|
+c7|Chỗ nào thiếu, hãy bắt nó ghi: cần xác nhận.|
+d1|Dán câu lệnh, rồi dán ghi chú xuống dưới. Đây là kết quả.|
+d2|Cuộc họp lúc 9 giờ, thứ Hai, ngày 21 tháng 12. Người dự có Hạnh, Tuấn và Vy.|Cuộc họp lúc chín giờ, thứ Hai, ngày hai mươi mốt tháng mười hai. Người dự có Hạnh, Tuấn và Vy.
+d3|Quyết định: ngân sách tiệc tất niên là 40 triệu.|Quyết định: ngân sách tiệc tất niên là bốn mươi triệu.
+d4|Tuấn sửa ba lỗi của trang web, xong trước thứ Sáu.|
+d5|Vy liên hệ nhà hàng. Còn hạn chót thì ghi: cần xác nhận.|
+d6|Đây chính là điều ta muốn. AI không biết, thì nó nói là không biết.|
+e1|Nhưng khoan gửi. Hãy kiểm tra ba thứ.|
+e2|Thứ nhất: tên người. Đúng người, đúng việc chưa?|
+e3|Thứ hai: con số. 40 triệu, hay 400 triệu?|Thứ hai: con số. Bốn mươi triệu, hay bốn trăm triệu?
+e4|Thứ ba: ngày tháng. Thứ Sáu tuần này, hay thứ Sáu tuần sau?|
+e5|Sai ở đây thì bạn chịu trách nhiệm, không phải AI.|
+e6|Cuối cùng, nhắn cho Vy một câu để hỏi hạn chót, rồi điền vào chỗ còn thiếu.|
+f1|Muốn lần sau nhanh hơn nữa? Khi họp, chỉ cần ghi ba thứ: ai, làm gì, và bao giờ xong.|
+f2|Viết tắt cũng được, thiếu dấu cũng được, miễn là bạn đọc lại vẫn hiểu.|
+g1|Một lưu ý quan trọng: biên bản họp thường có thông tin nội bộ.|
+g2|Trước khi dán, hãy thay tên khách hàng và xóa số liệu mật.|
+g3|Và nhớ xem quy định của công ty bạn về việc dùng AI.|
+h1|Tóm lại, hãy nhớ ba bước.|
+h2|Một: ra lệnh cho rõ.|
+h3|Hai: không cho AI tự đoán.|
+h4|Ba: kiểm tra tên, số và ngày.|
+h5|Video sau, ta sẽ viết báo cáo tuần bằng AI.|
+h6|Bạn mất nhiều thời gian nhất với loại văn bản nào? Hãy để lại bình luận nhé.|
+h7|Chúc bạn tan làm sớm!|
