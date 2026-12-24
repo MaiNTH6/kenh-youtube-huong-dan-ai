@@ -1,0 +1,155 @@
+1
+00:00:00,500 --> 00:00:03,658
+Sếp hỏi: tháng 12, Lan bán được bao nhiêu ở Hà Nội?
+
+2
+00:00:04,318 --> 00:00:06,802
+Bạn nhìn bảng, và không nhớ phải dùng hàm nào.
+
+3
+00:00:07,462 --> 00:00:10,876
+Không sao. Bạn chỉ cần tả yêu cầu bằng tiếng Việt cho AI.
+
+4
+00:00:11,536 --> 00:00:15,692
+Trong video này, ta làm hai ví dụ, rồi kiểm tra xem AI có sai không.
+
+5
+00:00:17,352 --> 00:00:20,371
+Nhiều người hay hỏi thế này: viết công thức tính doanh thu của Lan.
+
+6
+00:00:21,031 --> 00:00:23,086
+Nghe thì đủ, nhưng AI không thấy bảng của bạn.
+
+7
+00:00:23,746 --> 00:00:28,436
+Nó không biết doanh thu nằm ở cột nào, dữ liệu đến dòng nào, và bạn cần tháng mấy.
+
+8
+00:00:29,096 --> 00:00:32,185
+Thiếu thông tin thì nó phải đoán. Mà đoán thì dễ sai.
+
+9
+00:00:33,845 --> 00:00:35,540
+Vì vậy, hãy nói đủ bốn thứ.
+
+10
+00:00:36,200 --> 00:00:37,372
+Một: mỗi cột chứa gì.
+
+11
+00:00:38,032 --> 00:00:40,517
+Hai: dữ liệu nằm từ dòng nào đến dòng nào.
+
+12
+00:00:41,177 --> 00:00:46,448
+Ba: điều kiện. Ở đây là Lan, Hà Nội, tháng 12 năm 2026.
+
+13
+00:00:47,108 --> 00:00:49,813
+Bốn: kết quả bạn muốn. Ta cần một con số tổng.
+
+14
+00:00:50,473 --> 00:00:54,444
+Thêm phiên bản phần mềm và loại dấu phân cách trên máy bạn, để đỡ phải sửa.
+
+15
+00:00:56,104 --> 00:01:00,887
+AI có thể trả về công thức như thế này. Nhìn dài, nhưng đọc từng phần thì rất dễ.
+
+16
+00:01:01,547 --> 00:01:04,577
+Hàm này nghĩa là cộng có điều kiện. Cột D là số cần cộng.
+
+17
+00:01:05,237 --> 00:01:07,641
+Cột B phải là Lan. Cột C phải là Hà Nội.
+
+18
+00:01:08,301 --> 00:01:11,482
+Và ngày phải từ mùng 1 tháng 12, đến trước mùng 1 tháng 1.
+
+19
+00:01:12,142 --> 00:01:15,915
+Bạn có thể nhận được công thức viết khác. Không sao, miễn là kết quả đúng.
+
+20
+00:01:17,575 --> 00:01:20,942
+Dán vào ô trống, nhấn Enter. Kết quả: 27 triệu.
+
+21
+00:01:21,602 --> 00:01:23,947
+Nhưng khoan gửi sếp. Ta kiểm tra tay đã.
+
+22
+00:01:24,607 --> 00:01:30,796
+Lan có hai dòng ở Hà Nội trong tháng 12: 12 triệu và 15 triệu. Cộng lại đúng 27 triệu.
+
+23
+00:01:31,456 --> 00:01:37,226
+Dòng 9 triệu là của tháng 11, nên không tính. Dòng 6 triệu là ở Đà Nẵng, cũng không tính.
+
+24
+00:01:38,886 --> 00:01:43,240
+Nếu dán vào mà máy báo lỗi ngay, hãy thử đổi dấu phẩy thành dấu chấm phẩy.
+
+25
+00:01:43,900 --> 00:01:47,986
+Nhiều máy cài định dạng Việt Nam dùng dấu chấm phẩy để ngăn các phần trong công thức.
+
+26
+00:01:48,646 --> 00:01:53,360
+Còn nếu kết quả ra 0, hãy xem cột ngày. Có thể ngày đang được lưu dưới dạng chữ.
+
+27
+00:01:55,020 --> 00:01:59,873
+Ví dụ hai: tính hoa hồng. Từ 10 triệu trở lên được 5%, còn lại 3%.
+
+28
+00:02:00,533 --> 00:02:04,411
+Ta lại tả đúng như vậy cho AI: doanh thu ở cột D, kết quả đặt ở cột E.
+
+29
+00:02:05,071 --> 00:02:10,830
+Công thức lần này ngắn hơn. Nếu D2 từ 10 triệu trở lên thì nhân 5%, không thì nhân 3%.
+
+30
+00:02:11,490 --> 00:02:17,747
+Kéo xuống cả cột. Lan 12 triệu, được 600 nghìn. Minh 8 triệu rưỡi, được 255 nghìn.
+
+31
+00:02:18,407 --> 00:02:23,121
+Giờ thử đúng mốc 10 triệu, vì đây là chỗ dễ sai nhất. Kết quả phải là 500 nghìn.
+
+32
+00:02:23,781 --> 00:02:27,752
+Nếu ra 300 nghìn, công thức đang dùng dấu lớn hơn mà thiếu dấu bằng.
+
+33
+00:02:29,412 --> 00:02:30,933
+Tóm lại, hãy nhớ ba bước.
+
+34
+00:02:31,593 --> 00:02:32,881
+Một: tả yêu cầu cho rõ.
+
+35
+00:02:33,541 --> 00:02:35,190
+Hai: dán công thức vào thử.
+
+36
+00:02:35,850 --> 00:02:37,208
+Ba: kiểm tra tay vài dòng.
+
+37
+00:02:37,868 --> 00:02:43,662
+Một lưu ý quan trọng: chỉ gửi cho AI tên cột và dữ liệu giả. Đừng dán bảng lương hay danh sách khách hàng thật.
+
+38
+00:02:44,322 --> 00:02:50,533
+Câu lệnh mẫu nằm ở phần mô tả. Bạn đang kẹt công thức nào? Hãy bình luận, tôi sẽ chọn để làm video sau.
+
+39
+00:02:51,193 --> 00:02:52,296
+Chúc bạn tan làm sớm!

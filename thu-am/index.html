@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Phòng thu Tan Làm Sớm</title>
+<meta name="claude:search" content="Trang thu âm lời đọc cho video, theo từng câu. Người dùng xem hình video, đọc câu hiện trên màn hình, thu, nghe lại, thu lại, rồi tải về một file MP3. Giao diện màu xanh lá đậm với nút thu màu cam lớn. Còn gọi là teleprompter, voice recorder, máy thu âm lồng tiếng.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#E9F0EB;--ink:#12332A;--mut:#466359;--card:#fff;--line:#C5D4CC;--gr:#0D6B4F;--rec:#D9480F;--bad:#B53A08;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#08261E;--ink:#EAF3EE;--mut:#A5C0B5;--card:#10382D;--line:#2A5648;--gr:#7FDCB4;--rec:#D9480F;--bad:#FFAA80;--on:#08261E}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#08261E;--ink:#EAF3EE;--mut:#A5C0B5;--card:#10382D;--line:#2A5648;--gr:#7FDCB4;--rec:#D9480F;--bad:#FFAA80;--on:#08261E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:24px;line-height:1.15;margin:0}h2{font-size:18px;margin:0}
+p{margin:0}.mut{color:var(--mut)}
+video{width:100%;aspect-ratio:16/9;display:block;background:#0B3B2E;border-radius:10px}
+#say{font-size:clamp(24px,4.6vw,36px);line-height:1.35;font-weight:600;min-height:4.1em;display:flex;align-items:center;text-wrap:pretty}
+#stage{display:grid;gap:12px;align-content:start}
+button,label.b{font:600 16px/1.2 inherit;font-family:inherit;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,label.b:focus-within,summary:focus-visible{outline:3px solid var(--gr);outline-offset:2px}
+#ctl{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:10px}
+#rec{background:var(--rec);border-color:var(--rec);color:#fff;font-size:20px;min-height:72px}
+#rec.on{background:#7D1F02;border-color:#7D1F02}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>button{flex:1 1 140px}
+#lvl{height:10px;border-radius:5px;background:var(--line);overflow:hidden}#lvl i{display:block;height:100%;width:0;background:var(--gr)}
+#msg{min-height:1.5em}#msg.bad{color:var(--bad);font-weight:600}
+#help{background:var(--card);border-radius:10px;padding:16px;display:grid;gap:10px}#help[hidden]{display:none}
+#url{font-size:15px;overflow-wrap:anywhere;user-select:all}
+ol{list-style:none;margin:10px 0 0;padding:0;max-height:62vh;overflow:auto;border-top:1px solid var(--line)}
+li button{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font-weight:400;display:grid;grid-template-columns:2em 1fr auto;gap:8px;text-align:left;justify-content:stretch}
+li button[aria-current=true]{background:var(--card);font-weight:600}li .ok{color:var(--gr);font-weight:600}
+input[type=checkbox]{width:22px;height:22px;accent-color:#0D6B4F}
+label.c{display:flex;gap:10px;align-items:center;min-height:44px}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#save{background:var(--gr);color:var(--on);border-color:transparent}
+progress{width:100%;accent-color:#0D6B4F}progress[hidden]{display:none}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);padding:24px}header{grid-column:1/-1}#say{min-height:2.8em}}
+</style></head><body><main>
+<header><h1>Thu âm video 1: công thức Excel</h1><p class="mut" id="cnt"></p></header>
+<section id="stage">
+<div id="help" hidden><h2>Chưa dùng được micro ở đây</h2><p>Ứng dụng Claude trên điện thoại không cho trang dùng micro. Hãy chép địa chỉ này, mở bằng Chrome hoặc Safari rồi đăng nhập Claude.</p><p id="url"></p><div class="row"><button id="copy">Chép địa chỉ</button></div><p>Nếu đã mở bằng trình duyệt: cho phép micro trong cài đặt của trang, rồi tải lại. Bạn cũng có thể bấm "Chọn file" để thêm file đã thu cho từng câu.</p></div>
+<video id="v" src="hinh.mp4" muted playsinline preload="auto"></video>
+<div id="say" aria-live="polite"></div>
+<div id="lvl" aria-hidden="true"><i></i></div>
+<p id="msg" role="status">Bấm Thu, đọc câu trên, rồi bấm Dừng.</p>
+<div id="ctl"><button id="prev">Câu trước</button><button id="rec">Thu</button><button id="next">Câu sau</button></div>
+<div class="row"><button id="play">Nghe lại câu này</button><button id="all">Xem thử từ đây</button><label class="b">Chọn file<input id="file" type="file" accept="audio/*"></label></div>
+<label class="c"><input type="checkbox" id="auto" checked>Thu xong tự sang câu kế tiếp</label>
+</section>
+<section><h2>Danh sách câu</h2><ol id="list"></ol>
+<div style="display:grid;gap:10px;margin-top:16px"><button id="save">Tải file giọng đọc (MP3)</button><progress id="pg" max="1" value="0" hidden></progress><p class="mut" id="out">Bản thu nằm trong trình duyệt này, không gửi đi đâu. Thu xong, tải file MP3 rồi gửi vào cuộc trò chuyện với Claude.</p><button id="wipe">Xóa hết bản thu</button></div></section>
+</main>
+<script src="lame.min.js"></script>
+<script>{
+const L=[["a1", 0.5, 3.658, "Sếp hỏi: tháng 12, Lan bán được bao nhiêu ở Hà Nội?"], ["a2", 4.318, 6.802, "Bạn nhìn bảng, và không nhớ phải dùng hàm nào."], ["a3", 7.462, 10.876, "Không sao. Bạn chỉ cần tả yêu cầu bằng tiếng Việt cho AI."], ["a4", 11.536, 15.692, "Trong video này, ta làm hai ví dụ, rồi kiểm tra xem AI có sai không."], ["b1", 17.352, 20.371, "Nhiều người hay hỏi thế này: viết công thức tính doanh thu của Lan."], ["b2", 21.031, 23.086, "Nghe thì đủ, nhưng AI không thấy bảng của bạn."], ["b3", 23.746, 28.436, "Nó không biết doanh thu nằm ở cột nào, dữ liệu đến dòng nào, và bạn cần tháng mấy."], ["b4", 29.096, 32.185, "Thiếu thông tin thì nó phải đoán. Mà đoán thì dễ sai."], ["c1", 33.845, 35.54, "Vì vậy, hãy nói đủ bốn thứ."], ["c2", 36.2, 37.372, "Một: mỗi cột chứa gì."], ["c3", 38.032, 40.517, "Hai: dữ liệu nằm từ dòng nào đến dòng nào."], ["c4", 41.177, 46.448, "Ba: điều kiện. Ở đây là Lan, Hà Nội, tháng 12 năm 2026."], ["c5", 47.108, 49.813, "Bốn: kết quả bạn muốn. Ta cần một con số tổng."], ["c6", 50.473, 54.444, "Thêm phiên bản phần mềm và loại dấu phân cách trên máy bạn, để đỡ phải sửa."], ["d1", 56.104, 60.887, "AI có thể trả về công thức như thế này. Nhìn dài, nhưng đọc từng phần thì rất dễ."], ["d2", 61.547, 64.577, "Hàm này nghĩa là cộng có điều kiện. Cột D là số cần cộng."], ["d3", 65.237, 67.641, "Cột B phải là Lan. Cột C phải là Hà Nội."], ["d4", 68.301, 71.482, "Và ngày phải từ mùng 1 tháng 12, đến trước mùng 1 tháng 1."], ["d5", 72.142, 75.915, "Bạn có thể nhận được công thức viết khác. Không sao, miễn là kết quả đúng."], ["e1", 77.575, 80.942, "Dán vào ô trống, nhấn Enter. Kết quả: 27 triệu."], ["e2", 81.602, 83.947, "Nhưng khoan gửi sếp. Ta kiểm tra tay đã."], ["e3", 84.607, 90.796, "Lan có hai dòng ở Hà Nội trong tháng 12: 12 triệu và 15 triệu. Cộng lại đúng 27 triệu."], ["e4", 91.456, 97.226, "Dòng 9 triệu là của tháng 11, nên không tính. Dòng 6 triệu là ở Đà Nẵng, cũng không tính."], ["f1", 98.886, 103.24, "Nếu dán vào mà máy báo lỗi ngay, hãy thử đổi dấu phẩy thành dấu chấm phẩy."], ["f2", 103.9, 107.986, "Nhiều máy cài định dạng Việt Nam dùng dấu chấm phẩy để ngăn các phần trong công thức."], ["f3", 108.646, 113.36, "Còn nếu kết quả ra 0, hãy xem cột ngày. Có thể ngày đang được lưu dưới dạng chữ."], ["g1", 115.02, 119.873, "Ví dụ hai: tính hoa hồng. Từ 10 triệu trở lên được 5%, còn lại 3%."], ["g2", 120.533, 124.411, "Ta lại tả đúng như vậy cho AI: doanh thu ở cột D, kết quả đặt ở cột E."], ["g3", 125.071, 130.83, "Công thức lần này ngắn hơn. Nếu D2 từ 10 triệu trở lên thì nhân 5%, không thì nhân 3%."], ["g4", 131.49, 137.747, "Kéo xuống cả cột. Lan 12 triệu, được 600 nghìn. Minh 8 triệu rưỡi, được 255 nghìn."], ["g5", 138.407, 143.121, "Giờ thử đúng mốc 10 triệu, vì đây là chỗ dễ sai nhất. Kết quả phải là 500 nghìn."], ["g6", 143.781, 147.752, "Nếu ra 300 nghìn, công thức đang dùng dấu lớn hơn mà thiếu dấu bằng."], ["h1", 149.412, 150.933, "Tóm lại, hãy nhớ ba bước."], ["h5", 151.593, 152.881, "Một: tả yêu cầu cho rõ."], ["h6", 153.541, 155.19, "Hai: dán công thức vào thử."], ["h7", 155.85, 157.208, "Ba: kiểm tra tay vài dòng."], ["h2", 157.868, 163.662, "Một lưu ý quan trọng: chỉ gửi cho AI tên cột và dữ liệu giả. Đừng dán bảng lương hay danh sách khách hàng thật."], ["h3", 164.322, 170.533, "Câu lệnh mẫu nằm ở phần mô tả. Bạn đang kẹt công thức nào? Hãy bình luận, tôi sẽ chọn để làm video sau."], ["h4", 171.193, 172.296, "Chúc bạn tan làm sớm!"]];
+const SR=44100,$=i=>document.getElementById(i),v=$("v"),T={};let cur=0,stream=null,mr=null,busy=false,playing=0,idle=0,ac=null,src=null,db=null,armed=0,exporting=false;
+const msg=(t,b)=>{$("msg").textContent=t;$("msg").className=b?"bad":""};
+/* lưu trên máy: mỗi câu một bản ghi PCM 16 bit */
+const open=new Promise(r=>{try{const q=indexedDB.open("tls-video-01",1);q.onupgradeneeded=()=>q.result.createObjectStore("t");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+const put=(k,x)=>new Promise((r,j)=>{if(!db)return j();const t=db.transaction("t","readwrite"),s=t.objectStore("t");x?s.put(x,k):s.delete(k);t.oncomplete=r;t.onerror=t.onabort=j});
+const load=()=>new Promise(r=>{if(!db)return r();const q=db.transaction("t").objectStore("t").openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return r();T[c.key]=c.value;c.continue()};q.onerror=()=>r()});
+const sec=a=>(a.length/SR).toFixed(1).replace(".",",")+" giây";
+function draw(){const n=L.filter(l=>T[l[0]]).length;$("cnt").textContent=`Đã thu ${n}/${L.length} câu`;
+ $("say").textContent=L[cur][3];
+ [...$("list").children].forEach((li,i)=>{const b=li.firstChild;b.setAttribute("aria-current",i===cur);b.lastChild.textContent=T[L[i][0]]?"Đã thu":"";b.disabled=!!mr});
+ const has=!!T[L[cur][0]];$("rec").textContent=mr?"Dừng":has?"Thu lại":"Thu";$("rec").classList.toggle("on",!!mr);
+ $("rec").disabled=busy||exporting;$("prev").disabled=!!mr||busy||!cur;$("next").disabled=!!mr||busy||cur===L.length-1;
+ $("play").disabled=!!mr||busy||!has;$("all").disabled=!!mr||busy||!has;$("file").disabled=!!mr||busy;$("save").disabled=!!mr||busy||exporting||!n;$("wipe").disabled=!!mr||busy||exporting||!n;
+ $("all").textContent=playing===2?"Dừng xem thử":"Xem thử từ đây"}
+function go(i,keep){if(!keep)halt();cur=Math.max(0,Math.min(L.length-1,i));try{localStorage.tls1=cur}catch{}
+ if(!keep)v.currentTime=(L[cur][1]+L[cur][2])/2;draw();const b=$("list").children[cur],o=$("list");if(b.offsetTop-o.offsetTop<o.scrollTop||b.offsetTop-o.offsetTop+b.offsetHeight>o.scrollTop+o.clientHeight)o.scrollTop=b.offsetTop-o.offsetTop-60}
+const clip=()=>{v.currentTime=L[cur][1];v.play().catch(()=>{})};
+v.ontimeupdate=()=>{if((mr||playing)&&v.currentTime>=L[cur][2]-.05)v.pause()};
+function halt(){playing=0;if(src){src.onended=null;try{src.stop()}catch{}src=null}v.pause()}
+const ctx=()=>{ac=ac||new (window.AudioContext||webkitAudioContext)();if(ac.state!=="running")ac.resume();return ac};
+function play(mode){const a=T[L[cur][0]];if(!a){halt();draw();if(mode===2)msg("Câu này chưa thu nên dừng xem thử ở đây.");return}
+ halt();playing=mode;const c=ctx(),b=c.createBuffer(1,a.length,SR),f=b.getChannelData(0);for(let i=0;i<a.length;i++)f[i]=a[i]/32768;
+ src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.onended=()=>{src=null;if(mode===2&&cur<L.length-1){go(cur+1,true);play(2)}else{halt();draw()}};src.start();clip();draw()}
+/* cắt khoảng lặng hai đầu, giữ lại 0,15 giây */
+function trim(f){const w=441,e=[];let pk=0;for(let i=0;i<f.length;i+=w){let s=0,n=Math.min(w,f.length-i);for(let j=i;j<i+n;j++){s+=f[j]*f[j];pk=Math.max(pk,Math.abs(f[j]))}e.push(Math.sqrt(s/n))}
+ const top=Math.max(...e),th=Math.max(.004,top*.06);let a=e.findIndex(x=>x>th),b=e.length-1;while(b>0&&e[b]<=th)b--;
+ if(a<0||pk<.01)return{pk,pcm:null};const s=Math.max(0,a-15)*w,z=Math.min(f.length,(b+16)*w),o=new Int16Array(z-s);for(let i=s;i<z;i++)o[i-s]=Math.max(-1,Math.min(1,f[i]))*32767;return{pk,pcm:o}}
+async function keep(blob){busy=true;draw();const at=cur;let next=false;
+ try{const buf=await blob.arrayBuffer(),oc=new (window.OfflineAudioContext||webkitOfflineAudioContext)(1,1,SR),d=await new Promise((r,j)=>{const p=oc.decodeAudioData(buf,r,j);p&&p.catch(j)});
+  const f=new Float32Array(d.length);for(let c=0;c<d.numberOfChannels;c++){const x=d.getChannelData(c);for(let i=0;i<f.length;i++)f[i]+=x[i]/d.numberOfChannels}
+  const {pk,pcm}=trim(f);if(!pcm||pcm.length<SR*.3){msg("Không nghe thấy tiếng. Kiểm tra micro rồi thu lại câu này.",1);return}
+  const k=L[at][0];T[k]=pcm;let ok=true;try{await put(k,pcm)}catch{ok=false}
+  if(!ok)msg("Trình duyệt không lưu được. Đừng đóng trang trước khi tải file.",1);
+  else if(pk>.985)msg(`Câu ${at+1} bị vỡ tiếng. Nên để micro xa hơn một chút và thu lại.`,1);
+  else if(pk<.06)msg(`Câu ${at+1} hơi nhỏ. Nên nói gần micro hơn và thu lại.`,1);
+  else{msg(`Đã lưu câu ${at+1} (${sec(pcm)}).`);next=true}
+ }catch{msg("Không đọc được bản thu này. Hãy thử lại.",1)}
+ finally{busy=false;if(next&&$("auto").checked&&at<L.length-1)go(at+1);else draw();if(next&&L.every(l=>T[l[0]]))msg("Đã thu đủ tất cả các câu. Bấm Tải file giọng đọc.")}}
+function mute(){clearTimeout(idle);stream?.getTracks().forEach(t=>t.stop());stream=null}
+function refuse(e){$("help").hidden=false;$("url").textContent="https://claude.ai/artifact/Y4SMPsMDDP3GGKxtGC6MAM";
+ msg(e?.name==="NotFoundError"?"Không tìm thấy micro trên máy này.":"Chưa được phép dùng micro.",1)}
+async function start(){if(mr||busy)return;halt();clearTimeout(idle);$("rec").disabled=true;
+ try{const live=stream?.getAudioTracks()[0];if(!live||live.readyState!=="live"){msg("Đang mở micro...");busy=true;stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:false,channelCount:1}})}
+  busy=false;$("help").hidden=true}catch(e){busy=false;stream=null;refuse(e);draw();return}
+ const c=ctx(),an=c.createAnalyser();an.fftSize=1024;const node=c.createMediaStreamSource(stream);node.connect(an);const d=new Float32Array(1024),bar=$("lvl").firstChild,chunks=[];
+ let m;try{const ty=["audio/webm;codecs=opus","audio/mp4"].find(x=>MediaRecorder.isTypeSupported(x));m=new MediaRecorder(stream,{...(ty&&{mimeType:ty}),audioBitsPerSecond:192000})}catch(e){mute();msg("Trình duyệt này không hỗ trợ thu âm. Hãy dùng Chrome hoặc Safari mới.",1);draw();return}
+ mr=m;const t0=performance.now();m.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ m.onstop=()=>{node.disconnect();bar.style.width=0;mr=null;v.pause();idle=setTimeout(()=>{mute();if(!mr)draw()},60000);keep(new Blob(chunks,{type:m.mimeType}))};
+ stream.getAudioTracks()[0].onended=()=>{if(mr===m&&m.state!=="inactive")m.stop()};
+ (function tick(){if(mr!==m)return;an.getFloatTimeDomainData(d);let p=0;for(const x of d)p=Math.max(p,Math.abs(x));bar.style.width=Math.min(100,Math.sqrt(p)*100)+"%";bar.style.background=p>.97?"var(--rec)":"";$("msg").textContent=`Đang thu câu ${cur+1}... ${Math.floor((performance.now()-t0)/1000)} giây`;requestAnimationFrame(tick)})();
+ $("msg").className="";m.start(250);clip();draw()}
+const stop=()=>{if(mr&&mr.state!=="inactive")mr.stop()};
+/* rời trang giữa chừng: lưu phần đã thu, tắt micro */
+document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();if(playing){halt();draw()}setTimeout(()=>{if(document.hidden&&!mr)mute()},1500)}});
+/* thẻ ID3 chứa mốc từng câu */
+function id3(j){const b=new TextEncoder().encode("\x03lines\0"+j),sz=n=>[n>>>21&127,n>>>14&127,n>>>7&127,n&127],o=new Uint8Array(20+b.length);o.set([73,68,51,4,0,0,...sz(b.length+10),84,88,88,88,...sz(b.length),0,0]);o.set(b,20);return o}
+async function mp3(){const e=new lamejs.Mp3Encoder(1,SR,160),out=[],marks=[],gap=new Int16Array(SR/2);let n=0,rest=new Int16Array(0);
+ const feed=async a=>{const x=new Int16Array(rest.length+a.length);x.set(rest);x.set(a,rest.length);let i=0;for(;i+1152<=x.length;i+=1152){const r=e.encodeBuffer(x.subarray(i,i+1152));r.length&&out.push(new Uint8Array(r))}rest=x.slice(i);n+=a.length;await new Promise(r=>setTimeout(r))};
+ await feed(gap);for(let i=0;i<L.length;i++){const a=T[L[i][0]];if(!a)continue;marks.push([L[i][0],+(n/SR).toFixed(4),+((n+a.length)/SR).toFixed(4)]);await feed(a);await feed(gap);$("pg").value=(i+1)/L.length}
+ if(rest.length){const r=e.encodeBuffer(rest);r.length&&out.push(new Uint8Array(r))}const z=e.flush();z.length&&out.push(new Uint8Array(z));return new Blob([id3(JSON.stringify(marks)),...out],{type:"audio/mpeg"})}
+window.__tls={T,L,mp3};
+$("save").onclick=async()=>{halt();exporting=true;$("pg").hidden=false;$("pg").value=0;draw();const miss=L.map((l,i)=>T[l[0]]?0:i+1).filter(Boolean),o=$("out");
+ try{const f=await mp3(),d=await window.claude?.use?.("downloads");if(!d)throw{code:"unavailable"};await d.save({filename:"giong-doc-video-01.mp3",data:f});
+  o.textContent="Đã tải giong-doc-video-01.mp3. Hãy gửi file này vào cuộc trò chuyện với Claude."+(miss.length?` Còn thiếu câu ${miss.join(", ")}.`:"")}
+ catch(e){o.textContent=e?.code==="declined"?"Bạn chưa đồng ý tải. Bản thu vẫn còn, bấm lại khi cần.":e?.code==="rate_limited"?"Đang có một yêu cầu tải khác. Đợi một chút rồi bấm lại.":"Chưa tải được ở đây. Bản thu vẫn còn trong trình duyệt này. Hãy tải lại trang hoặc mở trang bằng Chrome hay Safari trên cùng máy."}
+ exporting=false;$("pg").hidden=true;draw()};
+$("wipe").onclick=async()=>{if(!armed){$("wipe").textContent="Bấm lần nữa để xóa hết";armed=setTimeout(()=>{armed=0;$("wipe").textContent="Xóa hết bản thu"},4000);return}
+ clearTimeout(armed);armed=0;$("wipe").textContent="Xóa hết bản thu";halt();for(const l of L)if(T[l[0]]){delete T[l[0]];try{await put(l[0])}catch{}}go(0);msg("Đã xóa hết bản thu.")};
+$("rec").onclick=()=>mr?stop():start();$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);$("play").onclick=()=>play(1);
+$("all").onclick=()=>{if(playing===2){halt();draw()}else play(2)};
+$("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f){halt();keep(f)}};
+$("copy").onclick=()=>navigator.clipboard.writeText($("url").textContent).then(()=>$("copy").textContent="Đã chép",()=>msg("Hãy giữ vào địa chỉ để chép.",1));
+document.addEventListener("keydown",e=>{if(e.target.closest("input,button,summary")&&e.code==="Space")return;if(e.code==="Space"){e.preventDefault();$("rec").click()}else if(!mr&&!busy&&e.code==="ArrowRight")go(cur+1);else if(!mr&&!busy&&e.code==="ArrowLeft")go(cur-1)});
+$("list").innerHTML=L.map((l,i)=>`<li><button data-i="${i}"><span class="mut">${i+1}</span><span>${l[3]}</span><span class="ok"></span></button></li>`).join("");
+$("list").onclick=e=>{const b=e.target.closest("button");if(b&&!mr&&!busy)go(+b.dataset.i)};
+draw();
+open.then(async d=>{db=d;await load();let i=0;try{i=+localStorage.tls1||0}catch{}if(!mr)go(i);if(!db)msg("Trình duyệt không cho lưu trên máy. Đừng đóng trang trước khi tải file.",1)});
+}</script></body></html>

@@ -1,0 +1,11 @@
+.env*
+node_modules/
+__pycache__/
+venv/
+**/nguon/fonts/
+**/nguon/fr/
+**/nguon/seg/
+**/nguon/st/
+*.onnx
+*.wav
+.DS_Store

@@ -1,0 +1,39 @@
+a1|Sếp hỏi: tháng 12, Lan bán được bao nhiêu ở Hà Nội?|Sếp hỏi: tháng mười hai, Lan bán được bao nhiêu ở Hà Nội?
+a2|Bạn nhìn bảng, và không nhớ phải dùng hàm nào.|
+a3|Không sao. Bạn chỉ cần tả yêu cầu bằng tiếng Việt cho AI.|Không sao. Bạn chỉ cần tả yêu cầu bằng tiếng Việt cho ây ai.
+a4|Trong video này, ta làm hai ví dụ, rồi kiểm tra xem AI có sai không.|Trong vi đê ô này, ta làm hai ví dụ, rồi kiểm tra xem ây ai có sai không.
+b1|Nhiều người hay hỏi thế này: viết công thức tính doanh thu của Lan.|
+b2|Nghe thì đủ, nhưng AI không thấy bảng của bạn.|Nghe thì đủ, nhưng ây ai không thấy bảng của bạn.
+b3|Nó không biết doanh thu nằm ở cột nào, dữ liệu đến dòng nào, và bạn cần tháng mấy.|
+b4|Thiếu thông tin thì nó phải đoán. Mà đoán thì dễ sai.|
+c1|Vì vậy, hãy nói đủ bốn thứ.|
+c2|Một: mỗi cột chứa gì.|
+c3|Hai: dữ liệu nằm từ dòng nào đến dòng nào.|
+c4|Ba: điều kiện. Ở đây là Lan, Hà Nội, tháng 12 năm 2026.|Ba: điều kiện. Ở đây là Lan, Hà Nội, tháng mười hai năm hai nghìn không trăm hai mươi sáu.
+c5|Bốn: kết quả bạn muốn. Ta cần một con số tổng.|
+c6|Thêm phiên bản phần mềm và loại dấu phân cách trên máy bạn, để đỡ phải sửa.|
+d1|AI có thể trả về công thức như thế này. Nhìn dài, nhưng đọc từng phần thì rất dễ.|Ây ai có thể trả về công thức như thế này. Nhìn dài, nhưng đọc từng phần thì rất dễ.
+d2|Hàm này nghĩa là cộng có điều kiện. Cột D là số cần cộng.|Hàm này nghĩa là cộng có điều kiện. Cột đê là số cần cộng.
+d3|Cột B phải là Lan. Cột C phải là Hà Nội.|Cột bê phải là Lan. Cột xê phải là Hà Nội.
+d4|Và ngày phải từ mùng 1 tháng 12, đến trước mùng 1 tháng 1.|Và ngày phải từ mùng một tháng mười hai, đến trước mùng một tháng một.
+d5|Bạn có thể nhận được công thức viết khác. Không sao, miễn là kết quả đúng.|
+e1|Dán vào ô trống, nhấn Enter. Kết quả: 27 triệu.|Dán vào ô trống, nhấn en tơ. Kết quả: hai mươi bảy triệu.
+e2|Nhưng khoan gửi sếp. Ta kiểm tra tay đã.|
+e3|Lan có hai dòng ở Hà Nội trong tháng 12: 12 triệu và 15 triệu. Cộng lại đúng 27 triệu.|Lan có hai dòng ở Hà Nội trong tháng mười hai: mười hai triệu, và mười lăm triệu. Cộng lại đúng hai mươi bảy triệu.
+e4|Dòng 9 triệu là của tháng 11, nên không tính. Dòng 6 triệu là ở Đà Nẵng, cũng không tính.|Dòng chín triệu là của tháng mười một, nên không tính. Dòng sáu triệu là ở Đà Nẵng, cũng không tính.
+f1|Nếu dán vào mà máy báo lỗi ngay, hãy thử đổi dấu phẩy thành dấu chấm phẩy.|
+f2|Nhiều máy cài định dạng Việt Nam dùng dấu chấm phẩy để ngăn các phần trong công thức.|
+f3|Còn nếu kết quả ra 0, hãy xem cột ngày. Có thể ngày đang được lưu dưới dạng chữ.|Còn nếu kết quả ra không, hãy xem cột ngày. Có thể ngày đang được lưu dưới dạng chữ.
+g1|Ví dụ hai: tính hoa hồng. Từ 10 triệu trở lên được 5%, còn lại 3%.|Ví dụ hai: tính hoa hồng. Từ mười triệu trở lên được năm phần trăm, còn lại ba phần trăm.
+g2|Ta lại tả đúng như vậy cho AI: doanh thu ở cột D, kết quả đặt ở cột E.|Ta lại tả đúng như vậy cho ây ai: doanh thu ở cột đê, kết quả đặt ở cột e.
+g3|Công thức lần này ngắn hơn. Nếu D2 từ 10 triệu trở lên thì nhân 5%, không thì nhân 3%.|Công thức lần này ngắn hơn. Nếu đê hai từ mười triệu trở lên thì nhân năm phần trăm, không thì nhân ba phần trăm.
+g4|Kéo xuống cả cột. Lan 12 triệu, được 600 nghìn. Minh 8 triệu rưỡi, được 255 nghìn.|Kéo xuống cả cột. Lan mười hai triệu, được sáu trăm nghìn. Minh tám triệu rưỡi, được hai trăm năm mươi lăm nghìn.
+g5|Giờ thử đúng mốc 10 triệu, vì đây là chỗ dễ sai nhất. Kết quả phải là 500 nghìn.|Giờ thử đúng mốc mười triệu, vì đây là chỗ dễ sai nhất. Kết quả phải là năm trăm nghìn.
+g6|Nếu ra 300 nghìn, công thức đang dùng dấu lớn hơn mà thiếu dấu bằng.|Nếu ra ba trăm nghìn, công thức đang dùng dấu lớn hơn mà thiếu dấu bằng.
+h1|Tóm lại, hãy nhớ ba bước.|
+h5|Một: tả yêu cầu cho rõ.|
+h6|Hai: dán công thức vào thử.|
+h7|Ba: kiểm tra tay vài dòng.|
+h2|Một lưu ý quan trọng: chỉ gửi cho AI tên cột và dữ liệu giả. Đừng dán bảng lương hay danh sách khách hàng thật.|Một lưu ý quan trọng: chỉ gửi cho ây ai tên cột và dữ liệu giả. Đừng dán bảng lương hay danh sách khách hàng thật.
+h3|Câu lệnh mẫu nằm ở phần mô tả. Bạn đang kẹt công thức nào? Hãy bình luận, tôi sẽ chọn để làm video sau.|Câu lệnh mẫu nằm ở phần mô tả. Bạn đang kẹt công thức nào? Hãy bình luận, tôi sẽ chọn để làm vi đê ô sau.
+h4|Chúc bạn tan làm sớm!|

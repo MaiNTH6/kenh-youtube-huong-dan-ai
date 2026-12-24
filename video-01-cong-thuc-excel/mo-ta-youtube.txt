@@ -1,0 +1,29 @@
+TIÊU ĐỀ
+Không nhớ hàm Excel? Cứ tả bằng tiếng Việt cho AI
+
+MÔ TẢ
+Không nhớ hàm Excel? Video này chỉ cách tả yêu cầu bằng tiếng Việt để AI viết công thức, và cách kiểm tra trước khi gửi sếp.
+
+CÂU LỆNH MẪU (chép và sửa phần trong ngoặc vuông)
+Viết công thức Excel cho bảng sau:
+- Cột A: ngày, B: nhân viên, C: khu vực, D: doanh thu
+- Dữ liệu từ dòng 2 đến dòng 7, dòng 1 là tiêu đề
+Yêu cầu: tính tổng doanh thu của Lan tại Hà Nội trong tháng 12/2026.
+Phiên bản Excel: [điền]. Dấu phân cách: [dấu phẩy / chấm phẩy].
+Giải thích ngắn từng phần và nêu trường hợp công thức có thể sai.
+
+NỘI DUNG
+0:00 Bài toán của sếp
+0:17 Cách hỏi thiếu
+0:33 Bốn thứ cần nói với AI
+0:56 Đọc hiểu công thức
+1:17 Kiểm tra kết quả
+1:38 Khi công thức báo lỗi hoặc ra 0
+1:55 Ví dụ 2: tính hoa hồng
+2:29 Tóm tắt và lưu ý bảo mật
+
+Lưu ý: chỉ gửi cho AI tên cột và dữ liệu giả. Dữ liệu trong video là dữ liệu giả, câu trả lời của AI là minh họa.
+
+Giọng đọc tổng hợp bằng Piper, giọng vi_VN-vais1000, huấn luyện từ bộ dữ liệu VAIS-1000 (CC BY 4.0): https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus
+
+#Excel #AI #VanPhong

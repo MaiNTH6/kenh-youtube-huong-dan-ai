@@ -1,0 +1,121 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:BV;font-weight:400;src:url(fonts/node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2)}
+@font-face{font-family:BV;font-weight:700;src:url(fonts/node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2)}
+@font-face{font-family:BVv;font-weight:400;src:url(fonts/node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2)}
+@font-face{font-family:BVv;font-weight:700;src:url(fonts/node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2)}
+@font-face{font-family:JB;font-weight:400;src:url(fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2)}
+@font-face{font-family:JB;font-weight:700;src:url(fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+@font-face{font-family:JBv;font-weight:400;src:url(fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-vietnamese-400-normal.woff2)}
+@font-face{font-family:JBv;font-weight:700;src:url(fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-vietnamese-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#E9F0EB;color:#12332A;font:400 34px/1.4 BV,BVv,sans-serif}
+b,.b{font-weight:700}.abs{position:absolute}
+.brand{left:90px;top:52px;font-weight:700;font-size:32px;color:#0D5C46}
+.chap{right:90px;top:54px;font-size:30px;color:#4A6A60}
+.cap{left:0;right:0;bottom:0;height:176px;background:#0B3B2E;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:42px;line-height:1.35;padding:0 150px;text-wrap:balance}
+table{border-collapse:collapse;background:#fff;table-layout:fixed;font-size:30px}
+td{border:2px solid #C9D6CF;height:76px;padding:0 16px;white-space:nowrap;overflow:hidden}
+.hd td,.rn{background:#DCE7E0!important;color:#4A6A60;text-align:center;font-size:26px;padding:0}.hd td{height:48px}
+.th td:not(.rn){font-weight:700;background:#F4F8F5}.r{text-align:right}
+td.hi{background:#FFE3C2}td.ok{background:#BFEBD0;font-weight:700}td.no{background:#F3F4F3;color:#8b9a94;text-decoration:line-through}td.act{box-shadow:inset 0 0 0 5px #0D7A58}td.colh{background:#FFE3C2!important;color:#12332A;font-weight:700}
+.panel{background:#fff;border-radius:20px;padding:36px 40px}
+.mono{font-variant-ligatures:none;font-family:JB,JBv,monospace}
+.lab{font-size:28px;color:#4A6A60;margin-bottom:12px}
+.big{font-weight:700;line-height:1.18}
+.or{color:#C2470B}.gr{color:#0D7A58}.dim{opacity:.28}
+</style><div id=r></div><script>
+let D,S={},total;
+const ez=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+const R=[["Ngày","Nhân viên","Khu vực","Doanh thu"],["02/12/2026","Lan","Hà Nội","12.000.000"],["03/12/2026","Minh","Đà Nẵng","8.500.000"],["05/12/2026","Lan","Hà Nội","15.000.000"],["28/11/2026","Lan","Hà Nội","9.000.000"],["08/12/2026","Hùng","Hà Nội","7.000.000"],["10/12/2026","Lan","Đà Nẵng","6.000.000"]];
+const HH=["Hoa hồng","600.000","255.000","750.000","270.000","210.000","180.000"];
+function grid(o={}){const W=[56,212,184,168,220].concat(o.e?[196]:[]),c=o.c||{},L="ABCDE";let h=`<table style="width:${W.reduce((a,b)=>a+b)}px"><tr class=hd>`+W.map((w,i)=>`<td style="width:${w}px" class="${i&&c[L[i-1]]||""}">${i?L[i-1]:""}`).join("");
+R.forEach((r,i)=>{h+=`<tr class="${i?"":"th"}"><td class=rn>${i+1}`;r.concat(o.e?[o.e[i]||""]:[]).forEach((v,j)=>{const k=L[j]+(i+1);h+=`<td class="${j>2?"r ":""}${c[k]||c["r"+(i+1)]||""}">${(o.v||{})[k]??v}`})});return h+"</table>"}
+const box=(x,y,w,html,p=1,cls="",st="")=>p<=0?"":`<div class="abs ${cls}" style="left:${x}px;top:${y+Math.round((1-p)*24)}px;width:${w}px;opacity:${p.toFixed(2)};${st}">${html}</div>`;
+const f1=s=>[["=SUMIFS(","x"],["D2:D7","D"],[s,"x"],["<br>&nbsp;&nbsp;","x"],['B2:B7'+s+'"Lan"',"B"],[s,"x"],["<br>&nbsp;&nbsp;","x"],['C2:C7'+s+'"Hà Nội"',"C"],[s,"x"],["<br>&nbsp;&nbsp;","x"],['A2:A7'+s+'"&gt;="&amp;DATE(2026'+s+'12'+s+'1)',"A"],[s,"x"],["<br>&nbsp;&nbsp;","x"],['A2:A7'+s+'"&lt;"&amp;DATE(2027'+s+'1'+s+'1)',"A"],[")","x"]];
+const form=(s,on)=>f1(s).map(([t,k])=>`<span class="${on?(on.includes(k)?"b or":"dim"):""}">${t}</span>`).join("");
+const X=1010,Y=170;
+function render(t){
+ const seg=[...D.segs].reverse().find(s=>t>=s.s-.001)||D.segs[0],sc=seg.id[0];
+ const nx=D.segs.find(s=>s.s>t),scn=(nx&&nx.id[0]!=sc&&nx.s-t<.5)?nx.id[0]:sc;
+ const p=(id,off=0,d=.4)=>ez((t-S[id].s-off)/d),on=(id,off=0)=>t>=S[id].s+off;
+ const ty=(txt,id,off,cps=28)=>{const n=Math.floor(Math.max(0,t-S[id].s-off)*cps);return txt.slice(0,n)+(n<txt.length&&n>=0?"▏":"")};
+ let h="",ch={a:"",b:"Hỏi thiếu",c:"Ví dụ 1 · Tả yêu cầu",d:"Ví dụ 1 · Đọc công thức",e:"Ví dụ 1 · Kiểm tra",f:"Khi gặp lỗi",g:"Ví dụ 2 · Hoa hồng",h:"Tóm tắt"}[scn];
+ if(scn=="a"){
+  h+=box(90,Y,840,grid(),1);
+  h+=box(X,210,820,`<div class=lab>Tin nhắn từ sếp</div><div class=b style="font-size:46px;line-height:1.3">Tháng 12, Lan bán được bao nhiêu ở Hà Nội?</div>`,p("a1",.2),"panel");
+  h+=box(X,480,820,`<span class=mono style="font-size:92px;font-weight:700">= <span class=or>???</span></span>`,on("a3")?0:p("a2",.2));
+  if(on("a3"))h+=box(X,480,820,`<div class=big style="font-size:84px">Khỏi nhớ hàm.<br><span class=gr>Tả bằng tiếng Việt.</span></div>`,p("a3"));
+ }
+ if(scn=="b"){
+  h+=box(90,Y,840,grid(),1);
+  h+=box(X,Y,820,`<div class=lab>Bạn hỏi AI</div><div style="font-size:40px;min-height:112px">${ty("Viết công thức tính doanh thu của Lan","b1",1)}</div>`,1,"panel");
+  h+=box(X,430,820,`<div class=big style="font-size:52px">AI không thấy bảng của bạn</div>`,p("b2",.8));
+  ["Doanh thu ở cột nào?","Dữ liệu đến dòng nào?","Cần tháng mấy?"].forEach((q,i)=>h+=box(X,535+i*78,820,`<span class="or b">?</span>&ensp;${q}`,p("b3",.5+i*1.5),"","font-size:42px"));
+ }
+ if(scn=="c"){
+  const c={};if(on("c2")&&!on("c3"))"ABCD".split("").forEach(k=>c[k]="colh"),c.r1="hi";
+  if(on("c3")&&!on("c4"))for(let i=2;i<8;i++)c["r"+i]="hi";
+  if(on("c4")&&!on("c5"))c.r2=c.r4="hi";
+  if(on("c5")&&!on("c6"))for(let i=2;i<8;i++)c["D"+i]="hi";
+  h+=box(90,Y,840,grid({c}),1);
+  const it=[["c2","1. Cột nào chứa gì","A: ngày, B: nhân viên, C: khu vực, D: doanh thu"],["c3","2. Từ dòng nào đến dòng nào","Dữ liệu từ dòng 2 đến dòng 7"],["c4","3. Điều kiện","Lan, Hà Nội, tháng 12/2026"],["c5","4. Kết quả mong muốn","Một con số: tổng doanh thu"],["c6","Thêm cho chắc","Phiên bản Excel, dấu phẩy hay chấm phẩy"]];
+  if(!on("c2"))h+=box(X,330,820,`<div class=big style="font-size:100px">Nói đủ<br><span class=gr>bốn thứ</span></div>`,p("c1"));
+  else it.forEach((a,i)=>h+=box(X,Y+i*134,830,`<div class="b ${i<4?"gr":"or"}" style="font-size:36px">${a[1]}</div><div style="font-size:33px">${a[2]}</div>`,p(a[0],.1)));
+ }
+ if(scn=="d"){
+  let hl=null,c={};if(on("d2"))hl=["D"];if(on("d3"))hl=["B","C"];if(on("d4"))hl=["A"];if(on("d5"))hl=null;
+  if(hl)hl.forEach(k=>{c[k]="colh";for(let i=2;i<8;i++)c[k+i]="hi"});
+  h+=box(90,Y,840,grid({c}),1);
+  h+=box(X,Y,820,`<div class=lab>AI trả lời (minh họa)</div><div class=mono style="font-size:33px;line-height:1.75;white-space:nowrap">${form(",",hl)}</div>`,p("d1",.2),"panel");
+  const m=on("d5")?"Công thức khác cũng được, miễn kết quả đúng":on("d4")?"Từ 01/12 đến trước 01/01":on("d3")?"B là Lan, C là Hà Nội":on("d2")?"SUMIFS: cộng có điều kiện":"";
+  const id=["d5","d4","d3","d2"].find(k=>on(k));if(id)h+=box(X,640,820,`<div class=big style="font-size:52px">${m}</div>`,p(id));
+ }
+ if(scn=="e"){
+  let c={};if(on("e3")){c.r2="hi";c.r4="hi";c.D2=c.D4="ok"}if(on("e4")){c.r5="no"}if(on("e4",S.e4.d*.5))c.r7="no";
+  h+=box(90,Y,840,grid({c}),1);
+  const en=on("e1",1.9);
+  h+=box(X,Y,820,`<div class=lab>Ô G2</div><div class="${en?"b":"mono"}" style="border:5px solid #0D7A58;padding:18px 24px;height:112px;font-size:${en?54:30}px;white-space:nowrap;overflow:hidden;display:flex;align-items:center">${en?"27.000.000":on("e1",.6)?'=SUMIFS(D2:D7,B2:B7,"Lan",C2:C7,…':"▏"}</div>`,1,"panel");
+  if(on("e2")&&!on("e3"))h+=box(X,490,820,`<div class=big style="font-size:88px">Khoan<br>gửi sếp!</div>`,p("e2"));
+  if(on("e3")){h+=box(X,450,820,`<div class=mono style="font-size:46px;line-height:1.5">&nbsp;&nbsp;12.000.000<br>+ 15.000.000<br><b class=gr>= 27.000.000 ✓</b></div>`,p("e3",.8));
+  h+=box(X,690,820,`28/11: tháng 11, không tính`,p("e4",.3));h+=box(X,745,820,`Đà Nẵng: sai khu vực, không tính`,p("e4",S.e4.d*.5));}
+ }
+ if(scn=="f"){
+  if(!on("f3")){
+   const sw=on("f1",S.f1.d*.72);
+   h+=box(90,Y,1740,`<div class=big style="font-size:66px">Báo lỗi ngay khi nhấn Enter?</div>`,p("f1"));
+   h+=box(90,310,840,`<div class=lab>Dấu phẩy</div><div class=mono style="font-size:33px;line-height:1.75;white-space:nowrap">${form(",").replaceAll(",",'<b class=or>,</b>')}</div>`,p("f1",.3),"panel",sw?"filter:grayscale(1) opacity(.55)":"");
+   h+=box(990,310,840,`<div class=lab>Dấu chấm phẩy</div><div class=mono style="font-size:33px;line-height:1.75;white-space:nowrap">${form("§").replaceAll("§",'<b class=gr>;</b>')}</div>`,sw?p("f1",S.f1.d*.72):0,"panel","box-shadow:0 0 0 6px #0D7A58");
+   h+=box(90,760,1740,`Máy định dạng Việt Nam thường dùng dấu chấm phẩy`,p("f2",.2),"b","font-size:44px");
+  }else{
+   const c={};for(let i=2;i<8;i++)c["A"+i]="hi";c.A="colh";
+   h+=box(90,Y,840,grid({c}),1);
+   h+=box(X,Y+20,820,`<div class=big style="font-size:96px">Ra <span class=or>0</span>?</div><div class=big style="font-size:52px;margin-top:20px">Kiểm tra cột ngày</div>`,p("f3"));
+   h+=box(X,480,820,`<div class=lab>Thử ở một ô trống</div><div class=mono style="font-size:44px;font-weight:700">=ISNUMBER(A2)</div><div style="margin-top:20px"><b class=gr>TRUE</b>: ngày thật<br><b class=or>FALSE</b>: đang là chữ, cần đổi lại</div>`,p("f3",2.4),"panel");
+  }
+ }
+ if(scn=="g"){
+  const X2=1180,w=650;let e=[HH[0]],c={},v={};
+  if(on("g3"))c.E2="act";if(on("g3",1.5))e[1]=HH[1];
+  if(on("g4"))for(let i=2;i<7;i++)if(on("g4",.3+i*.15))e[i]=HH[i];
+  if(on("g4")&&!on("g5")){c={r2:"hi",E2:"ok"};if(on("g4",S.g4.d*.6))c={r3:"hi",E3:"ok"}}
+  if(on("g5")){v.D2='<b class=or>10.000.000</b>';c={D2:"hi",E2:"ok"};e[1]="500.000";}
+  if(on("g6")){e[1]="300.000";c={D2:"hi",E2:"hi"}}
+  h+=box(90,Y,1040,grid({e,c,v}),1);
+  h+=box(X2,Y,w,`<div class=lab>Quy tắc</div><div class=b style="font-size:38px;line-height:1.5">Từ 10 triệu: 5%<br>Dưới 10 triệu: 3%</div>`,p("g1",.4),"panel");
+  if(on("g2")&&!on("g3"))h+=box(X2,430,w,`<div class=lab>Bạn hỏi AI</div><div style="font-size:33px;min-height:232px">${ty("Doanh thu ở cột D, từ dòng 2. Viết công thức cho cột E: từ 10 triệu trở lên nhân 5%, còn lại nhân 3%.","g2",.4,24)}</div>`,p("g2"),"panel");
+  if(on("g3")){const bad=on("g6");h+=box(X2,430,w,`<div class=lab>Ô E2${bad?" (công thức sai)":""}</div><div class=mono style="font-size:35px;line-height:1.7;white-space:nowrap">=IF(D2<b class=or>${bad?"&gt;":"&gt;="}</b>10000000,<br>&nbsp;&nbsp;&nbsp;D2*5%,<br>&nbsp;&nbsp;&nbsp;D2*3%)</div>`,p("g3"),"panel");
+   if(on("g5"))h+=box(X2,768,w,bad?`<b class=or>300.000: thiếu dấu bằng</b>`:`<b class=gr>Đúng mốc: 500.000 ✓</b>`,p(bad?"g6":"g5",.3),"","font-size:42px");}
+ }
+ if(scn=="h"){if(!on("h5"))h+=box(200,330,1500,"Ba bước cần nhớ",p("h1"),"big","font-size:130px");
+  if(!on("h2"))["Tả rõ","Dán thử","Kiểm tra tay vài dòng"].forEach((q,i)=>h+=box(200,200+i*190,1500,`<span class=gr>${i+1}.</span> ${q}`,p(["h5","h6","h7"][i]),"big","font-size:110px"));
+  else if(!on("h3")){h+=box(90,Y,1740,`<div class=big style="font-size:76px">Chỉ dán thứ không sợ lộ</div>`,1);
+   h+=box(90,350,840,`<div class="b gr" style="font-size:48px;margin-bottom:20px">Nên gửi</div><div style="font-size:42px;line-height:1.7">Tên cột<br>Vài dòng dữ liệu giả<br>Điều kiện cần tính</div>`,p("h2",1.6),"panel");
+   h+=box(990,350,840,`<div class="b or" style="font-size:48px;margin-bottom:20px">Đừng gửi</div><div style="font-size:42px;line-height:1.7">Bảng lương thật<br>Danh sách khách hàng<br>Số liệu mật của công ty</div>`,p("h2",S.h2.d*.52),"panel");}
+  else if(!on("h4")){h+=box(90,340,1740,`<div class=big style="font-size:120px">Bạn đang kẹt<br>công thức nào?</div>`,p("h3",2.4));
+   h+=box(90,210,1740,`Câu lệnh mẫu ở phần mô tả`,1,"","font-size:50px");}
+  else{h+=box(90,260,1740,`<div class=big style="font-size:150px">Tan Làm Sớm</div>`,p("h4"));h+=box(96,480,1700,"AI cho dân văn phòng, mỗi video một việc",p("h4",.3),"","font-size:50px");h+=box(96,790,1700,"Giọng đọc tổng hợp: Piper, dữ liệu VAIS-1000 (CC BY 4.0)",p("h4",.3),"","font-size:28px;color:#4A6A60")}
+ }
+ const cap=t<=seg.e+.5?seg.cap.replace(/(\d+) (triệu|nghìn|tháng)/g,"$1\u00a0$2").replace(/(tháng|mùng) (\d+)/g,"$1\u00a0$2").replace(/triệu rưỡi/g,"triệu\u00a0rưỡi"):"";
+ return `<div class="abs brand">Tan Làm Sớm</div><div class="abs chap">${ch}</div>${h}<div class="abs cap"><span>${cap}</span></div>`}
+function init(d){D=d;d.segs.forEach(s=>S[s.id]={...s,d:s.e-s.s})}
+</script>
